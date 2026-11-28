@@ -1,13 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import AppIcon from './AppIcon.vue'
-
-// The search is part of the shared top bar; this mockup has no applicant records to open from it.
-const navQuery = ref('')
-
-function onSearch() {
-  navQuery.value = ''
-}
+import MockupSettings from './MockupSettings.vue'
 </script>
 
 <template>
@@ -22,10 +14,7 @@ function onSearch() {
     </RouterLink>
     <span class="product">Intake rules</span>
     <div class="actions">
-      <form class="search nav-search" @submit.prevent="onSearch">
-        <AppIcon name="search" :size="18" />
-        <input v-model="navQuery" type="text" placeholder="Search by ID or name" />
-      </form>
+      <MockupSettings />
     </div>
   </header>
 </template>
@@ -70,8 +59,5 @@ function onSearch() {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.nav-search {
-  width: 240px;
 }
 </style>

@@ -96,6 +96,16 @@ select {
   color: var(--c-muted);
   cursor: not-allowed;
 }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
 
 /* Search pill */
 .search {
@@ -149,6 +159,13 @@ select {
 :is(.table, .dv-table) th:last-child {
   width: 14%;
 }
+/* A leading checkbox column is narrow; the anchor moves to the column after it. */
+.table th.check-col {
+  width: 48px;
+}
+.table th.check-col + th {
+  width: 16%;
+}
 .table td {
   white-space: nowrap;
   height: 40px;
@@ -169,4 +186,39 @@ select {
 .card {
   background: var(--c-surface);
   border-radius: var(--radius-card);
+}
+
+/* Printing / "save as PDF" (intake rule summary): page content only, at full size. */
+@media print {
+  html {
+    zoom: 1;
+  }
+  .navbar,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+/* Scrollbars everywhere: thin, rounded, a soft grey-blue thumb on a clear track. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c6cfdf transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #c6cfdf padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a9b5cb;
 }

@@ -1,0 +1,527 @@
+/* Shared, non-scoped styles for the intake rules area. Every class is prefixed `dv-`
+   so it can't collide with other pages. Imported by the intake rules views. */
+
+.dv-page {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px 60px 40px;
+}
+.dv-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.dv-title {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.48px;
+  color: var(--c-primary-dark);
+}
+.dv-meta {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.dv-meta span + span {
+  border-inline-start: 1px solid var(--c-border);
+  margin-inline-start: 20px;
+  padding-inline-start: 20px;
+}
+
+.dv-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+/* Section heading: bold title + grey hint */
+.dv-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.dv-section-head h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-text);
+}
+.dv-section-head small {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+
+/* Form fields */
+.dv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+/* Compact fields: 36px boxes, 14px text, 13px labels. */
+.dv-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #6d6e8d;
+  white-space: nowrap;
+}
+.dv-label .req::after {
+  content: ' *';
+}
+.dv-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #e2e8f8;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #171c23;
+  outline: none;
+  transition: border-color 0.12s;
+}
+.dv-input::placeholder {
+  color: #a3a8bb;
+}
+.dv-input:focus,
+.dv-input:focus-within {
+  border-color: var(--c-primary);
+}
+.dv-input[readonly],
+.dv-input.readonly {
+  background: #f3f4f7;
+  border-color: #e2e8f8;
+  cursor: default;
+}
+/* A free-text field that grows with its text (one line to start), so a long note stays readable. */
+textarea.dv-input.grow {
+  display: block;
+  height: auto;
+  min-height: 36px;
+  padding: 7px 12px;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+}
+.dv-input.invalid {
+  border-color: var(--c-danger);
+}
+.dv-input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.dv-input[type='number']::-webkit-inner-spin-button,
+.dv-input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+/* Native <select> styled like the design's dropdowns */
+select.dv-input {
+  appearance: none;
+  padding-inline-start: 12px;
+  padding-inline-end: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath fill='%23333c5d' d='M6.4 8.6 12 14.2l5.6-5.6 1.4 1.4-7 7-7-7 1.4-1.4Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+select.dv-input.placeholder {
+  color: #a3a8bb;
+}
+
+/* Dashed "add" buttons */
+/* Add buttons: the same soft pill as "Add note" (.btn.btn-soft), no dashed frame. */
+.dv-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.dv-add:hover {
+  background: #dce5ff;
+}
+/* The full-width "Add course group" / "Add course": a dashed placeholder card where the next one goes. */
+.dv-add.wide {
+  width: 100%;
+  height: 46px;
+  border: 1px dashed #aebfee;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+}
+.dv-add.wide:hover {
+  border-color: var(--c-primary);
+  background: #f5f8ff;
+}
+
+/* Round red trash button */
+.dv-trash {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 56, 60, 0.14);
+  color: #ff383c;
+}
+.dv-trash:hover {
+  background: rgba(255, 56, 60, 0.24);
+}
+.dv-btn-danger {
+  background: rgba(255, 56, 60, 0.14);
+  color: #ff383c;
+}
+.dv-btn-danger:hover {
+  background: rgba(255, 56, 60, 0.24);
+}
+
+.dv-link {
+  font-size: 12px;
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+
+/* Stats row (Places / Exp. uptake / ...) */
+.dv-stats {
+  display: flex;
+  align-items: stretch;
+}
+.dv-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.dv-stat + .dv-stat {
+  border-inline-start: 1px solid var(--c-border);
+}
+.dv-stat b {
+  font-size: 16px;
+  font-weight: 700;
+}
+.dv-stat .pct {
+  font-size: 12px;
+  font-weight: 400;
+  margin-inline-end: 6px;
+}
+.dv-stat .code {
+  font-size: 14px;
+  font-weight: 400;
+  margin-inline-start: 6px;
+  color: var(--c-text);
+}
+.dv-stat .warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--c-danger);
+}
+
+/* Chips (read-only display of multi-select values) */
+.dv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dv-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f8;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #171c23;
+  background: #fff;
+}
+
+/* Simple table used in summary sections */
+.dv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.dv-table th {
+  height: 38px;
+  padding: 0 12px;
+  font-weight: 400;
+  color: var(--c-muted);
+  text-align: start;
+  border-bottom: 1px solid var(--c-divider);
+}
+.dv-table td {
+  padding: 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--c-divider);
+  vertical-align: middle;
+}
+.dv-table tr:last-child td {
+  border-bottom: 0;
+}
+/* Placement-target tables (summary, view mode, editor): the same fixed columns everywhere, so
+   tables of different targets line up and a long note wraps instead of squeezing the others. */
+.dv-table.subs-table {
+  table-layout: fixed;
+  font-size: 15px;
+}
+.dv-table.subs-table th:nth-child(1) { width: 22%; }
+.dv-table.subs-table th:nth-child(2) { width: 18%; }
+.dv-table.subs-table th:nth-child(3) { width: 10%; }
+.dv-table.subs-table th:nth-child(4) { width: 28%; }
+.dv-table.subs-table th:nth-child(5) { width: 22%; }
+.dv-table.subs-table th:nth-child(6) { width: 108px; }
+.dv-table.subs-table td {
+  overflow-wrap: anywhere;
+}
+.dv-table .muted {
+  color: var(--c-muted);
+  margin-inline-start: 6px;
+}
+
+/* Modal shell (matches AddAppointmentModal) */
+.dv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 25, 56, 0.35);
+  backdrop-filter: blur(3px);
+}
+.dv-modal {
+  width: 970px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: var(--shadow-popup);
+}
+.dv-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--c-divider);
+}
+.dv-modal-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.dv-modal-head small {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.dv-modal-head .close {
+  margin-inline-start: auto;
+  color: var(--c-muted);
+}
+
+/* The "Other confirmed" table ends in a free-text notes column rather than a status,
+   so it gets its own split instead of the global first/last anchors. */
+.dv-table.rest th:nth-child(1) {
+  width: 30%;
+}
+.dv-table.rest th:nth-child(2),
+.dv-table.rest th:nth-child(3) {
+  width: 15%;
+}
+.dv-table.rest th:last-child {
+  width: 40%;
+}
+
+/* Summary rows (baskets and their main targets) share one grid, so names, the number columns and
+   the chevron line up on the same guides at every level. (The first column, once a level label,
+   is now empty: the level is named once, above the rows.) */
+.sum-grid {
+  display: grid;
+  grid-template-columns: 0 minmax(0, 1fr) 140px repeat(3, 108px) 140px var(--chev-w, 32px);
+  align-items: center;
+  padding: 12px 18px;
+}
+/* On the day (today's / past intake rule, desk lead): seven figures — the fourth is
+   "Arrived / confirmed", a little wider. A main target leaves the columns it doesn't have empty. */
+.sum-grid.live {
+  grid-template-columns: 0 minmax(0, 1fr) 140px 112px 112px 140px 140px 140px var(--chev-w, 32px);
+}
+/* A basket on the day uses the same grid: its name over the targets' first fields, plans over
+   their transfer target, then arrived and transferred over theirs, and interviewed (the targets' transferred
+   cell spans under it). */
+.sum-grid.live.basket .name {
+  grid-column: 1 / 5;
+}
+/* The Pathways stream on the day (no baskets): the fields and one progress cell. */
+.sum-grid.live-n {
+  grid-template-columns: 0 minmax(0, 1fr) 140px 112px 112px 160px 140px var(--chev-w, 32px);
+}
+/* The graduate stream on the day: two wider progress cells (arrived, interviewed) after the target's fields. */
+.sum-grid.live-w {
+  grid-template-columns: 0 minmax(0, 1fr) 140px 112px 112px repeat(2, 150px) 140px var(--chev-w, 32px);
+}
+/* The count of what's inside (a basket's targets, a target's placement targets), as a quiet tag
+   beside the name; a warning when there are none. */
+.count-tag {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: #e3ebff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-primary);
+  white-space: nowrap;
+}
+.count-tag.warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fdecec;
+  color: var(--c-danger);
+}
+/* The chevron always takes the last column, whatever cells come before it. */
+.sum-grid > .sum-chev {
+  grid-column: -2;
+}
+.sum-stat {
+  min-width: 0;
+  padding: 0 12px;
+  border-inline-start: 1px solid var(--c-divider);
+}
+.sum-stat dt {
+  font-size: 13px;
+  color: var(--c-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sum-stat dd {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+/* A value with a percentage: the number on the start side, the percentage at the far side. */
+.sum-stat dd:has(.pct) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sum-stat dd .pct {
+  margin-inline-start: 0 !important;
+}
+.sum-stat dd .pct,
+.sum-stat dd .code {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--c-muted);
+  margin-inline-start: 4px;
+}
+.sum-chev {
+  justify-self: end;
+  color: var(--c-muted-2);
+}
+/* Anything under a row (the placement-targets table) spans from the name column to the chevron. */
+.sum-span {
+  grid-column: 2 / -1;
+}
+
+/* Wizard basket / target rows: name, five number columns, an actions column and the chevron.
+   Shared by the basket step and the placement-targets step so their columns line up. */
+.bk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(5, 108px) 104px 32px;
+  align-items: center;
+}
+/* Profession names are long: they take two number columns. */
+.sum-stat.wide {
+  grid-column: span 2;
+}
+/* A count of zero with its warning icon, on one line. */
+.sum-stat dd.warn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--c-danger);
+}
+
+
+/* The day's progress cells (basket headers and target rows): the figure, its forecast, and a thin
+   bar with a mark at the forecast (green once arrivals / interviews reach it). */
+.prog {
+  cursor: default;
+}
+/* Undergraduate stream: Transferred takes the two columns after Arrived. */
+.prog.wide {
+  grid-column: span 2;
+}
+.prog dd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.prog-fig {
+  font-variant-numeric: tabular-nums;
+}
+.prog-pct {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--c-muted-2);
+}
+.prog-exp {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--c-muted);
+}
+.prog-bar {
+  position: relative;
+  display: block;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: #e3ebfd;
+}
+.prog-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 3px;
+  background: var(--c-primary);
+}
+.prog-bar.ahead .prog-fill {
+  background: #0ca30c;
+}
+.prog-tick {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 11px;
+  margin-inline-start: -1px;
+  border-radius: 1px;
+  background: var(--c-text);
+}

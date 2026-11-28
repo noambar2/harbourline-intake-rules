@@ -1,15 +1,16 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import DirectivesView from '@/views/DirectivesView.vue'
-import DirectiveWizardView from '@/views/DirectiveWizardView.vue'
-import DirectiveDetailView from '@/views/DirectiveDetailView.vue'
+import IntakeRulesView from '@/views/IntakeRulesView.vue'
+import IntakeRuleWizardView from '@/views/IntakeRuleWizardView.vue'
+import IntakeRuleDetailView from '@/views/IntakeRuleDetailView.vue'
 
 // Hash history so deep links work on GitHub Pages without a 404 fallback.
 export default createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', name: 'directives', component: DirectivesView },
-    { path: '/new', name: 'directive-new', component: DirectiveWizardView },
-    { path: '/:id', name: 'directive', component: DirectiveDetailView },
+    { path: '/', name: 'intakeRules', component: IntakeRulesView },
+    { path: '/new', name: 'intakeRule-new', component: IntakeRuleWizardView },
+    { path: '/:id', name: 'intakeRule', component: IntakeRuleDetailView },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior: () => ({ top: 0 }),
 })
