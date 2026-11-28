@@ -1,0 +1,172 @@
+:root {
+  --c-text: #333c5d;
+  --c-text-2: #5a5a5a;
+  --c-muted: #848a9e;
+  --c-muted-2: #5a607f;
+  --c-primary: #0046fe;
+  --c-primary-dark: #071938;
+  --c-brand: #0d2d8f;
+  --c-primary-soft: #ebf0ff;
+  --c-header-bg: #e8eefc;
+  --c-page: #f5f6fa;
+  --c-surface: #ffffff;
+  --c-table-head: #f5f6fa;
+  --c-border: #d9e1ec;
+  --c-border-2: #d7dbec;
+  --c-divider: #eaeaea;
+  --c-step-idle: #e1ebf5;
+  --c-danger: #f12b43;
+  --c-success: #06a561;
+  --c-row-selected: #ebf0ff;
+
+  --radius-card: 10px;
+  --radius-pill: 60px;
+  --shadow-popup: 2px 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* The whole UI is designed at 1280px but shown denser so more fits on screen at once. */
+html {
+  --zoom: 0.85;
+  /* Viewport units are scaled by zoom too; this is the real full screen height in page units. */
+  --screen-h: calc(100dvh / var(--zoom));
+  zoom: var(--zoom);
+}
+
+html,
+body {
+  background: var(--c-page);
+  color: var(--c-text);
+  font-family: 'Noto Sans', system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn-primary {
+  background: var(--c-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #0038cc;
+}
+.btn-soft {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+.btn-soft:hover {
+  background: #dce5ff;
+}
+.btn:disabled {
+  background: #eff1f4;
+  color: var(--c-muted);
+  cursor: not-allowed;
+}
+
+/* Search pill */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: #f5f8fb;
+  color: var(--c-muted);
+}
+.search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  min-width: 0;
+}
+.search input::placeholder {
+  color: var(--c-muted);
+}
+
+/* Tables */
+.table-wrap {
+  border: 1px solid var(--c-border-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.table th {
+  background: var(--c-table-head);
+  color: var(--c-muted-2);
+  font-size: 14px;
+  font-weight: 400;
+  height: 34px;
+  padding: 0 12px;
+  text-align: center;
+}
+/* Shared column anchors: the first column and the last (status/action) column have the same
+   width in every table, and the middle columns split the rest by their content. Tables with a
+   different number of columns still start and end on the same vertical guides. */
+:is(.table, .dv-table) th:first-child {
+  width: 16%;
+}
+:is(.table, .dv-table) th:last-child {
+  width: 14%;
+}
+.table td {
+  white-space: nowrap;
+  height: 40px;
+  padding: 0 12px;
+  text-align: center;
+  font-weight: 500;
+}
+.table tbody tr {
+  transition: background 0.1s;
+}
+.table.clickable tbody tr {
+  cursor: pointer;
+}
+.table.clickable tbody tr:hover {
+  background: #f9f9fe;
+}
+
+.card {
+  background: var(--c-surface);
+  border-radius: var(--radius-card);
+}
